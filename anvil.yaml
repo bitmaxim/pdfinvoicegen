@@ -11,4 +11,42 @@ runtime_options: {version: 2, server_version: python3-sandbox, client_version: '
   server_spec: null}
 metadata: {}
 startup_form: Homepage
+db_schema:
+  customers:
+    title: customers
+    client: none
+    server: full
+    columns:
+    - name: name
+      admin_ui: {width: 200}
+      type: string
+    - name: email
+      admin_ui: {width: 200}
+      type: string
+    - name: addr_1
+      admin_ui: {width: 200}
+      type: string
+    - name: addr_2
+      admin_ui: {width: 200}
+      type: string
+    - name: city
+      admin_ui: {width: 200}
+      type: string
+    - name: postcode
+      admin_ui: {width: 200}
+      type: string
+  plants:
+    title: plants
+    client: none
+    server: full
+    columns:
+    - name: name
+      admin_ui: {width: 200}
+      type: string
+    - name: price
+      admin_ui: {width: 200}
+      type: number
+    - name: image
+      admin_ui: {width: 200}
+      type: media
 renamed: true
