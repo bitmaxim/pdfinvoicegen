@@ -1,0 +1,137 @@
+container:
+  type: ColumnPanel
+  properties: {col_widths: '{"ERXNXK":45}'}
+components:
+- type: Label
+  properties: {role: headline, align: left, tooltip: '', border: '', foreground: '',
+    visible: true, text: 'Please provide customer details for invoice
+
+      ', font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+    italic: false, background: '', bold: false, underline: false, icon: ''}
+  name: label_4
+  layout_properties: {grid_position: 'GSMWEW,ERXNXK'}
+- type: Label
+  properties: {role: headline, align: left, tooltip: '', border: '', foreground: '',
+    visible: true, text: 'or:', font_size: null, font: '', spacing_above: small, icon_align: left,
+    spacing_below: small, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: label_5
+  layout_properties: {grid_position: 'SBWZOS,RIHFFO'}
+- type: DropDown
+  properties:
+    role: null
+    align: full
+    tooltip: ''
+    placeholder: select a customer
+    border: ''
+    enabled: true
+    foreground: ''
+    items: []
+    visible: true
+    font_size: null
+    font: ''
+    spacing_above: small
+    spacing_below: small
+    italic: false
+    background: ''
+    bold: false
+    underline: false
+    include_placeholder: true
+  name: cust_dropdown
+  layout_properties: {grid_position: 'SBWZOS,WBXMFM'}
+  event_bindings: {change: cust_dropdown_change}
+- type: Label
+  properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+    visible: true, text: 'Name:', font_size: null, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: ''}
+  name: label_1
+  layout_properties: {grid_position: 'NPGDWR,FXWRAZ'}
+- type: TextBox
+  properties: {}
+  name: name_box
+  layout_properties: {grid_position: 'NPGDWR,WCFSFB'}
+  data_bindings:
+  - {property: text, code: 'self.item[''name'']', writeback: true}
+- type: Label
+  properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+    visible: true, text: 'Email address:', font_size: null, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: ''}
+  name: label_2
+  layout_properties: {grid_position: 'HTBDXA,KKFVXS'}
+- type: TextBox
+  properties: {}
+  name: email_box
+  layout_properties: {grid_position: 'HTBDXA,ZYUGOO'}
+  data_bindings:
+  - {property: text, code: 'self.item[''email'']', writeback: true}
+- type: Label
+  properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+    visible: true, text: 'Address line 1:', font_size: null, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: ''}
+  name: label_3
+  layout_properties: {grid_position: 'UNSASI,ZRVHAY'}
+- type: TextBox
+  properties: {}
+  name: addr_line1_box
+  layout_properties: {grid_position: 'UNSASI,QLTXKK'}
+  data_bindings:
+  - {property: text, code: 'self.item[''addr_1'']', writeback: true}
+- type: Label
+  properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+    visible: true, text: 'Address line 2:', font_size: null, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: ''}
+  name: label_3_copy
+  layout_properties:
+    col_widths: {}
+    grid_position: OOPJXU,BVWQKC
+- type: TextBox
+  properties: {}
+  name: addr_line2_box
+  layout_properties:
+    col_widths: {}
+    grid_position: OOPJXU,XZVBAN
+  data_bindings:
+  - {property: text, code: 'self.item[''addr_2'']', writeback: true}
+- type: Label
+  properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+    visible: true, text: 'City:', font_size: null, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: ''}
+  name: label_3_copy_2
+  layout_properties:
+    col_widths: {}
+    grid_position: HVXYIT,COTNII
+- type: TextBox
+  properties: {}
+  name: city_box
+  layout_properties:
+    col_widths: {}
+    grid_position: HVXYIT,BERPDB
+  data_bindings:
+  - {property: text, code: 'self.item[''city'']', writeback: true}
+- type: Label
+  properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
+    visible: true, text: 'Zip / Postcode:', font_size: null, font: '', spacing_above: small,
+    icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+    underline: false, icon: ''}
+  name: label_3_copy_3
+  layout_properties:
+    col_widths: {}
+    grid_position: RZSSBS,DVXUPJ
+- type: TextBox
+  properties: {}
+  name: zip_box
+  layout_properties:
+    col_widths: {}
+    grid_position: RZSSBS,SZPGFF
+  data_bindings:
+  - {property: text, code: 'self.item[''postcode'']', writeback: true}
+- type: Spacer
+  properties: {height: 32}
+  name: spacer_1
+  layout_properties: {grid_position: 'MYJMAK,WIMJZQ'}
+is_package: true

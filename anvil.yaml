@@ -1,0 +1,14 @@
+correct_dependency_ids: {}
+dependencies: []
+services:
+- source: /runtime/services/tables.yml
+  client_config: {}
+  server_config: {}
+package_name: MaterialDesign248
+allow_embedding: false
+name: Clone of PDF invoice generator
+runtime_options: {version: 2, server_version: python3-sandbox, client_version: '3',
+  server_spec: null}
+metadata: {}
+startup_form: Homepage
+renamed: true

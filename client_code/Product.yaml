@@ -1,0 +1,70 @@
+container:
+  type: ColumnPanel
+  properties: {col_widths: '{}'}
+components:
+- type: Image
+  properties: {role: background-color, vertical_align: center, height: 200, tooltip: '',
+    border: '', foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: small,
+    source: '', spacing_below: small, background: '', horizontal_align: center}
+  name: image_1
+  layout_properties: {grid_position: 'PURBFE,MAGVUB'}
+  data_bindings:
+  - {property: source, code: 'self.item[''image'']'}
+- type: Label
+  properties: {role: subheading, align: center, tooltip: '', border: '', foreground: '',
+    visible: true, text: '', font_size: null, font: '', spacing_above: none, icon_align: left,
+    spacing_below: none, italic: false, background: '', bold: false, underline: false,
+    icon: ''}
+  name: name_label
+  layout_properties: {grid_position: 'BKNCEG,ZBHHVU'}
+  data_bindings:
+  - {property: text, code: 'self.item[''name'']'}
+- type: Label
+  properties: {role: null, align: center, tooltip: '', border: '', foreground: '',
+    visible: true, text: '', font_size: 16, font: '', spacing_above: none, icon_align: left,
+    spacing_below: none, italic: false, background: '', bold: true, underline: false,
+    icon: ''}
+  name: price_label
+  layout_properties: {grid_position: 'BYYGEJ,QPFCVT'}
+  data_bindings:
+  - {property: text, code: 'f"${self.item[''price'']}"'}
+- type: FlowPanel
+  properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
+    foreground: '', visible: true, spacing_above: none, spacing_below: small, background: ''}
+  name: flow_panel_1
+  layout_properties: {grid_position: 'UVJUIM,TLOXIM'}
+  components:
+  - type: Label
+    properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+      visible: true, text: 'Quantity:', font_size: null, font: '', spacing_above: small,
+      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
+      underline: false, icon: ''}
+    name: label_1
+    layout_properties: {}
+  - type: TextBox
+    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
+      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
+      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false}
+    name: quantity_box
+    layout_properties: {grid_position: 'FBLXZN,JVMXTB', width: 105.333}
+  - type: Button
+    properties: {role: primary-color, align: center, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: true, text: 'Add to cart
+
+        ', font_size: null, font: '', spacing_above: small, icon_align: left, spacing_below: small,
+      italic: false, background: '', bold: false, underline: false, icon: ''}
+    name: add_to_cart_button
+    layout_properties: {grid_position: 'FBLXZN,HDJJNV'}
+    event_bindings: {click: add_to_cart_button_click}
+  - type: Button
+    properties: {role: secondary-color, align: center, tooltip: '', border: '', enabled: true,
+      foreground: '', visible: false, text: Added to cart, font_size: null, font: '',
+      spacing_above: small, icon_align: left, spacing_below: small, italic: false,
+      background: '', bold: false, underline: false, icon: 'fa:check-square'}
+    name: added_button
+    layout_properties: {grid_position: 'FNPKYL,LXWRZI'}
+- type: Timer
+  properties: {}
+  name: timer_1
+  event_bindings: {tick: timer_1_tick}
