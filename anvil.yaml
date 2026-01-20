@@ -1,52 +1,51 @@
-correct_dependency_ids: {}
-dependencies: []
-services:
-- source: /runtime/services/tables.yml
-  client_config: {}
-  server_config: {}
-package_name: MaterialDesign248
 allow_embedding: false
-name: Clone of PDF invoice generator
-runtime_options: {version: 2, server_version: python3-sandbox, client_version: '3',
-  server_spec: null}
-metadata: {}
-startup_form: Homepage
+correct_dependency_ids: {}
 db_schema:
   customers:
+    client: none
+    columns:
+    - admin_ui: {width: 200}
+      name: name
+      type: string
+    - admin_ui: {width: 200}
+      name: email
+      type: string
+    - admin_ui: {width: 200}
+      name: addr_1
+      type: string
+    - admin_ui: {width: 200}
+      name: addr_2
+      type: string
+    - admin_ui: {width: 200}
+      name: city
+      type: string
+    - admin_ui: {width: 200}
+      name: postcode
+      type: string
+    server: full
     title: customers
-    client: none
-    server: full
-    columns:
-    - name: name
-      admin_ui: {width: 200}
-      type: string
-    - name: email
-      admin_ui: {width: 200}
-      type: string
-    - name: addr_1
-      admin_ui: {width: 200}
-      type: string
-    - name: addr_2
-      admin_ui: {width: 200}
-      type: string
-    - name: city
-      admin_ui: {width: 200}
-      type: string
-    - name: postcode
-      admin_ui: {width: 200}
-      type: string
   plants:
-    title: plants
     client: none
-    server: full
     columns:
-    - name: name
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: name
       type: string
-    - name: price
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: price
       type: number
-    - name: image
-      admin_ui: {width: 200}
+    - admin_ui: {width: 200}
+      name: image
       type: media
+    server: full
+    title: plants
+dependencies: []
+metadata: {}
+name: Clone of PDF invoice generator
+package_name: MaterialDesign248
 renamed: true
+runtime_options: {client_version: '3', server_spec: null, server_version: python3-sandbox, version: 2}
+services:
+- client_config: {}
+  server_config: {}
+  source: /runtime/services/tables.yml
+startup_form: Homepage

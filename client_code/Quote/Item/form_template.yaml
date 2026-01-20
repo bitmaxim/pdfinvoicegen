@@ -1,82 +1,58 @@
-container:
-  type: ColumnPanel
-  properties: {role: avoid-page-break, tooltip: '', border: '', foreground: '', visible: true,
-    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"FDZGTS":60}',
-    spacing_below: small, background: ''}
 components:
-- type: ColumnPanel
-  properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
-    wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{"KVGOZG":30,"XJUSMQ":30,"HVIZCS":26,"AGIZGL":25}',
-    spacing_below: small, background: ''}
-  name: card_1
-  layout_properties: {grid_position: 'KQPKHS,FDZGTS'}
-  components:
-  - type: Image
-    properties: {role: background-color, vertical_align: center, height: 252, tooltip: '',
-      border: '', foreground: '', visible: true, display_mode: shrink_to_fit, spacing_above: small,
-      source: '', spacing_below: small, background: '', horizontal_align: center}
-    name: image_1
+- components:
+  - data_bindings:
+    - {code: 'self.item[''product''][''image'']', property: source}
     layout_properties: {grid_position: 'ZIIAZR,AGIZGL'}
-    data_bindings:
-    - {property: source, code: 'self.item[''product''][''image'']'}
-  - type: Label
-    properties: {role: headline, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
-      spacing_below: small, italic: false, background: '', bold: false, underline: false,
-      icon: ''}
-    name: name_label
+    name: image_1
+    properties: {background: '', border: '', display_mode: shrink_to_fit, foreground: '', height: 252, horizontal_align: center, role: background-color, source: '', spacing_above: small, spacing_below: small, tooltip: '', vertical_align: center, visible: true}
+    type: Image
+  - data_bindings:
+    - {code: 'self.item[''product''][''name'']', property: text}
     layout_properties: {grid_position: 'ZIIAZR,HVIZCS IWJHKJ,SQOKNS'}
-    data_bindings:
-    - {property: text, code: 'self.item[''product''][''name'']'}
-  - type: Spacer
-    properties: {height: 26}
+    name: name_label
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: headline, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties: {grid_position: 'ZIIAZR,HVIZCS INLIWD,XBYSIP'}
     name: spacer_1
-    layout_properties: {grid_position: 'ZIIAZR,HVIZCS INLIWD,XBYSIP'}
-  - type: Label
-    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'Quantity:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
+    properties: {height: 26}
+    type: Spacer
+  - layout_properties: {grid_position: 'ZIIAZR,HVIZCS NZDEHM,KVGOZG'}
     name: quantity_label
-    layout_properties: {grid_position: 'ZIIAZR,HVIZCS NZDEHM,KVGOZG'}
-  - type: TextBox
-    properties: {role: null, align: left, hide_text: false, tooltip: '', placeholder: '',
-      border: '', enabled: true, foreground: '', visible: true, text: '', font_size: null,
-      font: '', spacing_above: small, type: number, spacing_below: small, italic: false,
-      background: '', bold: false, underline: false}
-    name: quantity_box
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: subheading, spacing_above: small, spacing_below: small, text: 'Quantity:', tooltip: '', underline: false, visible: true}
+    type: Label
+  - data_bindings:
+    - {code: 'self.item[''quantity'']', property: text, writeback: true}
+    event_bindings: {lost_focus: update_total, pressed_enter: update_total}
     layout_properties: {grid_position: 'ZIIAZR,HVIZCS NZDEHM,XJUSMQ'}
-    data_bindings:
-    - {property: text, code: 'self.item[''quantity'']', writeback: true}
-    event_bindings: {pressed_enter: update_total, lost_focus: update_total}
-  - type: Label
-    properties: {role: input-prompt, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'Price:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
+    name: quantity_box
+    properties: {align: left, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', hide_text: false, italic: false, placeholder: '', role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', type: number, underline: false, visible: true}
+    type: TextBox
+  - layout_properties: {grid_position: 'ZIIAZR,HVIZCS RGTFLU,HGQQYW'}
     name: label_2
-    layout_properties: {grid_position: 'ZIIAZR,HVIZCS RGTFLU,HGQQYW'}
-  - type: Label
-    properties: {}
-    name: price_label
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: input-prompt, spacing_above: small, spacing_below: small, text: 'Price:', tooltip: '', underline: false, visible: true}
+    type: Label
+  - data_bindings:
+    - {code: 'f"${self.item[''product''][''price'']}"', property: text}
     layout_properties: {grid_position: 'ZIIAZR,HVIZCS RGTFLU,JTYRNC'}
-    data_bindings:
-    - {property: text, code: 'f"${self.item[''product''][''price'']}"'}
-  - type: Label
-    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: 'TOTAL:', font_size: null, font: '', spacing_above: small,
-      icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-      underline: false, icon: ''}
+    name: price_label
+    properties: {}
+    type: Label
+  - layout_properties: {grid_position: 'ZIIAZR,HVIZCS YJBBLS,ARCBWO'}
     name: label_1
-    layout_properties: {grid_position: 'ZIIAZR,HVIZCS YJBBLS,ARCBWO'}
-  - type: Label
-    properties: {role: subheading, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
-      spacing_below: small, italic: false, background: '', bold: true, underline: false,
-      icon: ''}
-    name: total_label
+    properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: subheading, spacing_above: small, spacing_below: small, text: 'TOTAL:', tooltip: '', underline: false, visible: true}
+    type: Label
+  - data_bindings:
+    - {code: 'f"${int(self.item[''product''][''price'']) * int(self.item[''quantity'']):,}"', property: text}
     layout_properties: {grid_position: 'ZIIAZR,HVIZCS YJBBLS,IBXXJP'}
-    data_bindings:
-    - {property: text, code: 'f"${int(self.item[''product''][''price'']) * int(self.item[''quantity'']):,}"'}
+    name: total_label
+    properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: subheading, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+    type: Label
+  layout_properties: {grid_position: 'KQPKHS,FDZGTS'}
+  name: card_1
+  properties: {background: '', border: '', col_spacing: medium, col_widths: '{"KVGOZG":30,"XJUSMQ":30,"HVIZCS":26,"AGIZGL":25}', foreground: '', role: card, spacing_above: small, spacing_below: small, tooltip: '', visible: true, wrap_on: mobile}
+  type: ColumnPanel
+container:
+  properties: {background: '', border: '', col_spacing: medium, col_widths: '{"FDZGTS":60}', foreground: '', role: avoid-page-break, spacing_above: small, spacing_below: small, tooltip: '', visible: true, wrap_on: mobile}
+  type: ColumnPanel
 is_package: true
 item_type: {table_id: null}

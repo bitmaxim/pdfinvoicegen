@@ -1,224 +1,165 @@
-container:
-  type: HtmlTemplate
-  properties: {html: '@theme:standard-page.html'}
 components:
-- type: ColumnPanel
-  properties: {col_widths: '{}'}
-  name: content_panel
-  layout_properties: {slot: default}
-  components:
-  - type: Label
-    properties: {role: subheading, align: right, tooltip: '', border: '', foreground: '',
-      visible: true, text: '', font_size: null, font: '', spacing_above: none, icon_align: left,
-      spacing_below: none, italic: true, background: '', bold: false, underline: true,
-      icon: ''}
-    name: date_label
+- components:
+  - data_bindings: []
     layout_properties: {grid_position: 'UZXSRR,JFKLML'}
-    data_bindings: []
-  - type: FlowPanel
-    properties: {role: null, spacing: medium, align: center, tooltip: '', border: '',
-      foreground: '', visible: true, spacing_above: none, spacing_below: small, background: ''}
-    name: flow_panel_1
-    layout_properties: {grid_position: 'DKURRR,ACNQUH'}
-    components:
-    - type: Label
-      properties: {role: headline, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: '', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-        underline: false, icon: ''}
-      name: label_1
+    name: date_label
+    properties: {align: right, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: true, role: subheading, spacing_above: none, spacing_below: none, text: '', tooltip: '', underline: true, visible: true}
+    type: Label
+  - components:
+    - data_bindings:
+      - {code: 'f"{len(self.ordered_items)} items"', property: text}
       layout_properties: {grid_position: 'NVPSMQ,FJQGPF CPNXNJ,PGUSUE'}
-      data_bindings:
-      - {property: text, code: 'f"{len(self.ordered_items)} items"'}
-  - type: Label
-    properties: {role: headline, align: center, tooltip: '', border: '', foreground: '',
-      visible: true, text: '', font_size: null, font: '', spacing_above: small, icon_align: left,
-      spacing_below: small, italic: false, background: '', bold: false, underline: false,
-      icon: ''}
-    name: subtotal_label
+      name: label_1
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: headline, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+      type: Label
+    layout_properties: {grid_position: 'DKURRR,ACNQUH'}
+    name: flow_panel_1
+    properties: {align: center, background: '', border: '', foreground: '', role: null, spacing: medium, spacing_above: none, spacing_below: small, tooltip: '', visible: true}
+    type: FlowPanel
+  - data_bindings: []
     layout_properties: {grid_position: 'OBCVJL,FLESAZ'}
-    data_bindings: []
-  - type: RepeatingPanel
-    properties: {role: null, tooltip: '', border: '', foreground: '', items: null,
-      visible: true, spacing_above: small, spacing_below: small, item_template: Quote.Item,
-      background: ''}
+    name: subtotal_label
+    properties: {align: center, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: headline, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+    type: Label
+  - layout_properties: {grid_position: 'UEIPIE,WWCJRK'}
     name: repeating_panel_1
-    layout_properties: {grid_position: 'UEIPIE,WWCJRK'}
-  - type: ColumnPanel
-    properties: {role: avoid-page-break, tooltip: '', border: '', foreground: '',
-      visible: true, wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
-      spacing_below: small, background: ''}
-    name: column_panel_1
-    layout_properties: {grid_position: 'PWQYAC,NNHZCD'}
-    components:
-    - type: ColumnPanel
-      properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
-        wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
-        spacing_below: small, background: ''}
-      name: card_2
-      layout_properties: {grid_position: 'XPUCSS,DVDZLB'}
-      components:
-      - type: Label
-        properties: {role: headline, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: Customer information, font_size: null, font: '', spacing_above: none,
-          icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-          underline: true, icon: ''}
+    properties: {background: '', border: '', foreground: '', item_template: Quote.Item, items: null, role: null, spacing_above: small, spacing_below: small, tooltip: '', visible: true}
+    type: RepeatingPanel
+  - components:
+    - components:
+      - layout_properties: {grid_position: 'EYBFPZ,HDLOKZ'}
         name: label_6
-        layout_properties: {grid_position: 'EYBFPZ,HDLOKZ'}
-      - type: Label
-        properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: '', font_size: null, font: '', spacing_above: small,
-          icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-          underline: false, icon: ''}
-        name: name_label
+        properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: headline, spacing_above: none, spacing_below: none, text: Customer information, tooltip: '', underline: true, visible: true}
+        type: Label
+      - data_bindings:
+        - {code: 'self.invoice_details[''name''] if self.invoice_details.get(''name'') else ""', property: text}
         layout_properties: {grid_position: 'UXJLJF,DATFJI'}
-        data_bindings:
-        - {property: text, code: 'self.invoice_details[''name''] if self.invoice_details.get(''name'')
-            else ""'}
-      - type: Label
-        properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: '', font_size: null, font: '', spacing_above: none,
-          icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-          underline: false, icon: ''}
-        name: email_label
+        name: name_label
+        properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: '', tooltip: '', underline: false, visible: true}
+        type: Label
+      - data_bindings:
+        - {code: 'self.invoice_details[''email''] if self.invoice_details.get(''email'') else ""', property: text}
         layout_properties: {grid_position: 'UXJLJF,JEETCN'}
-        data_bindings:
-        - {property: text, code: 'self.invoice_details[''email''] if self.invoice_details.get(''email'')
-            else ""'}
-      - type: Label
-        properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: '', font_size: null, font: '', spacing_above: none,
-          icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-          underline: false, icon: ''}
-        name: addr_1_label
+        name: email_label
+        properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: '', tooltip: '', underline: false, visible: true}
+        type: Label
+      - data_bindings:
+        - {code: 'self.invoice_details[''addr_1''] if self.invoice_details.get(''addr_1'') else ""', property: text}
         layout_properties: {grid_position: 'PREXNS,PFPPDK'}
-        data_bindings:
-        - {property: text, code: 'self.invoice_details[''addr_1''] if self.invoice_details.get(''addr_1'')
-            else ""'}
-      - type: Label
-        properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: '', font_size: null, font: '', spacing_above: none,
-          icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-          underline: false, icon: ''}
-        name: addr_2_label
+        name: addr_1_label
+        properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: '', tooltip: '', underline: false, visible: true}
+        type: Label
+      - data_bindings:
+        - {code: 'self.invoice_details[''addr_2''] if self.invoice_details.get(''addr_2'') else ""', property: text}
         layout_properties: {grid_position: 'PREXNS,XSHXCU'}
-        data_bindings:
-        - {property: text, code: 'self.invoice_details[''addr_2''] if self.invoice_details.get(''addr_2'')
-            else ""'}
-      - type: Label
-        properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: '', font_size: null, font: '', spacing_above: none,
-          icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-          underline: false, icon: ''}
-        name: city_label
+        name: addr_2_label
+        properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: '', tooltip: '', underline: false, visible: true}
+        type: Label
+      - data_bindings:
+        - {code: 'self.invoice_details[''city''] if self.invoice_details.get(''city'') else ""', property: text}
         layout_properties: {grid_position: 'TTKFDV,BMIHOD'}
-        data_bindings:
-        - {property: text, code: 'self.invoice_details[''city''] if self.invoice_details.get(''city'')
-            else ""'}
-      - type: Label
-        properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: '', font_size: null, font: '', spacing_above: small,
-          icon_align: left, spacing_below: small, italic: false, background: '', bold: false,
-          underline: false, icon: ''}
-        name: postcode_label
+        name: city_label
+        properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: '', tooltip: '', underline: false, visible: true}
+        type: Label
+      - data_bindings:
+        - {code: 'self.invoice_details[''postcode''] if self.invoice_details.get(''postcode'') else ""', property: text}
         layout_properties: {grid_position: 'TTKFDV,XQDKOP'}
-        data_bindings:
-        - {property: text, code: 'self.invoice_details[''postcode''] if self.invoice_details.get(''postcode'')
-            else ""'}
-  - type: ColumnPanel
-    properties: {role: avoid-page-break, tooltip: '', border: '', foreground: '',
-      visible: true, wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
-      spacing_below: small, background: ''}
-    name: column_panel_2
-    layout_properties: {grid_position: 'YVLWGP,EEDDMH'}
-    components:
-    - type: ColumnPanel
-      properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
-        wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
-        spacing_below: small, background: ''}
-      name: card_2_copy
+        name: postcode_label
+        properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: '', tooltip: '', underline: false, visible: true}
+        type: Label
+      layout_properties: {grid_position: 'XPUCSS,DVDZLB'}
+      name: card_2
+      properties: {background: '', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: card, spacing_above: small, spacing_below: small, tooltip: '', visible: true, wrap_on: mobile}
+      type: ColumnPanel
+    layout_properties: {grid_position: 'PWQYAC,NNHZCD'}
+    name: column_panel_1
+    properties: {background: '', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: avoid-page-break, spacing_above: small, spacing_below: small, tooltip: '', visible: true, wrap_on: mobile}
+    type: ColumnPanel
+  - components:
+    - components:
+      - layout_properties: {grid_position: 'EYBFPZ,HDLOKZ'}
+        name: label_6_copy
+        properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: headline, spacing_above: none, spacing_below: none, text: Seller information, tooltip: '', underline: true, visible: true}
+        type: Label
+      - data_bindings: []
+        layout_properties: {grid_position: 'UXJLJF,DATFJI'}
+        name: name_label_copy
+        properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: none, text: PLANTLY, tooltip: '', underline: false, visible: true}
+        type: Label
+      - data_bindings: []
+        layout_properties: {grid_position: 'UXJLJF,JEETCN'}
+        name: email_label_copy
+        properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: plants@plantly.com, tooltip: '', underline: false, visible: true}
+        type: Label
+      - data_bindings: []
+        layout_properties: {grid_position: 'PREXNS,PFPPDK'}
+        name: addr_1_label_copy
+        properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: 'Fernville, Ivy Lane', tooltip: '', underline: false, visible: true}
+        type: Label
+      - data_bindings: []
+        layout_properties: {grid_position: 'PREXNS,XSHXCU'}
+        name: addr_2_label_copy
+        properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: none, spacing_below: none, text: 'Cambs, CB4 567', tooltip: '', underline: false, visible: true}
+        type: Label
+      - data_bindings: []
+        layout_properties: {grid_position: 'TTKFDV,XQDKOP'}
+        name: postcode_label_copy
+        properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: 'Payments should be made out to:', tooltip: '', underline: true, visible: true}
+        type: Label
+      - layout_properties: {grid_position: 'PANTUL,TFGXQK'}
+        name: label_2
+        properties:
+          align: left
+          background: ''
+          bold: false
+          border: ''
+          font: ''
+          font_size: null
+          foreground: ''
+          icon: ''
+          icon_align: left
+          italic: false
+          role: null
+          spacing_above: small
+          spacing_below: small
+          text: |-
+            Plantly
+            12345678
+            12-34-56
+            ref: [your name]
+          tooltip: ''
+          underline: false
+          visible: true
+        type: Label
       layout_properties:
         col_widths: {}
         grid_position: HVQJTO,BBUEUI
-      components:
-      - type: Label
-        properties: {role: headline, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: Seller information, font_size: null, font: '', spacing_above: none,
-          icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-          underline: true, icon: ''}
-        name: label_6_copy
-        layout_properties: {grid_position: 'EYBFPZ,HDLOKZ'}
-      - type: Label
-        properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: PLANTLY, font_size: null, font: '', spacing_above: small,
-          icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-          underline: false, icon: ''}
-        name: name_label_copy
-        layout_properties: {grid_position: 'UXJLJF,DATFJI'}
-        data_bindings: []
-      - type: Label
-        properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: plants@plantly.com, font_size: null, font: '', spacing_above: none,
-          icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-          underline: false, icon: ''}
-        name: email_label_copy
-        layout_properties: {grid_position: 'UXJLJF,JEETCN'}
-        data_bindings: []
-      - type: Label
-        properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: 'Fernville, Ivy Lane', font_size: null, font: '', spacing_above: none,
-          icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-          underline: false, icon: ''}
-        name: addr_1_label_copy
-        layout_properties: {grid_position: 'PREXNS,PFPPDK'}
-        data_bindings: []
-      - type: Label
-        properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: 'Cambs, CB4 567', font_size: null, font: '', spacing_above: none,
-          icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-          underline: false, icon: ''}
-        name: addr_2_label_copy
-        layout_properties: {grid_position: 'PREXNS,XSHXCU'}
-        data_bindings: []
-      - type: Label
-        properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: 'Payments should be made out to:', font_size: null,
-          font: '', spacing_above: small, icon_align: left, spacing_below: small,
-          italic: false, background: '', bold: false, underline: true, icon: ''}
-        name: postcode_label_copy
-        layout_properties: {grid_position: 'TTKFDV,XQDKOP'}
-        data_bindings: []
-      - type: Label
-        properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-          visible: true, text: 'Plantly
-
-            12345678
-
-            12-34-56
-
-            ref: [your name]', font_size: null, font: '', spacing_above: small, icon_align: left,
-          spacing_below: small, italic: false, background: '', bold: false, underline: false,
-          icon: ''}
-        name: label_2
-        layout_properties: {grid_position: 'PANTUL,TFGXQK'}
-- type: FlowPanel
-  properties: {}
-  name: navbar_links
-  layout_properties: {slot: nav-right}
-  components:
-  - type: Label
-    properties: {role: headline, align: left, tooltip: '', border: '', foreground: '',
-      visible: true, text: Invoice, font_size: null, font: '', spacing_above: none,
-      icon_align: left, spacing_below: none, italic: false, background: '', bold: false,
-      underline: false, icon: ''}
+      name: card_2_copy
+      properties: {background: '', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: card, spacing_above: small, spacing_below: small, tooltip: '', visible: true, wrap_on: mobile}
+      type: ColumnPanel
+    layout_properties: {grid_position: 'YVLWGP,EEDDMH'}
+    name: column_panel_2
+    properties: {background: '', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: avoid-page-break, spacing_above: small, spacing_below: small, tooltip: '', visible: true, wrap_on: mobile}
+    type: ColumnPanel
+  layout_properties: {slot: default}
+  name: content_panel
+  properties: {col_widths: '{}'}
+  type: ColumnPanel
+- components:
+  - layout_properties: {grid_position: 'IHOSBK,KEPEIO'}
     name: label_4
-    layout_properties: {grid_position: 'IHOSBK,KEPEIO'}
-- type: Link
-  properties: {role: null, url: '', align: left, tooltip: '', border: '', foreground: '',
-    visible: true, text: Plantly, font_size: null, wrap_on: mobile, font: Sigmar One,
-    col_spacing: medium, spacing_above: small, icon_align: left, col_widths: '', spacing_below: small,
-    italic: false, background: '', bold: false, underline: false, icon: ''}
-  name: link_1
+    properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: headline, spacing_above: none, spacing_below: none, text: Invoice, tooltip: '', underline: false, visible: true}
+    type: Label
+  layout_properties: {slot: nav-right}
+  name: navbar_links
+  properties: {}
+  type: FlowPanel
+- event_bindings: {click: link_1_click}
   layout_properties: {slot: title}
-  event_bindings: {click: link_1_click}
+  name: link_1
+  properties: {align: left, background: '', bold: false, border: '', col_spacing: medium, col_widths: '', font: Sigmar One, font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: Plantly, tooltip: '', underline: false, url: '', visible: true, wrap_on: mobile}
+  type: Link
+container:
+  properties: {html: '@theme:standard-page.html'}
+  type: HtmlTemplate
 is_package: true
